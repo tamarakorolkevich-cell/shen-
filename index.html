@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Шэн — китайская речь</title>
+<meta name="theme-color" content="#c62a22">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Onest:wght@400;500;700&display=swap">
+<style>
+/* VOICE: спокойный тренажёр, как хорошая тетрадь, без шума
+   IDEA: тетрадь-прописи с сеткой 田字格 — каждая клетка = слог, учитель красной тушью отмечает ошибки
+   PICTURE: текущая фраза крупно в клетках 田字格, клетки окрашиваются по результату
+   COLOUR and TYPE: белая бумага, тушь, киноварь-красный; Noto Serif SC для иероглифов, Onest для текста
+   LAYOUT: красная полоса с вкладками, ниже одна колонка рабочей карточки до 980px */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141212);--paper:light-dark(#f4f4f2,#1e1b1a);--ink:light-dark(#1a1716,#f1ece8);--mute:light-dark(#6b6461,#a49b96);--red:light-dark(#c62a22,#e5473c);--grid:light-dark(#efc2bd,#5a2c28);--ok:light-dark(#1d7a5f,#4cc29a);--tone:light-dark(#a86d00,#f0b43c);--line:light-dark(#e3e0dd,#34302e);--hz:"Noto Serif SC","Songti SC","SimSun",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 16px;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+button:hover{border-color:var(--mute)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:2px}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}button:disabled{opacity:.5;cursor:default}
+input,select,textarea{font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;width:100%}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+.mute{color:var(--mute)}.small{font-size:14px}h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.hz{font-family:var(--hz)}
+.panel{background:var(--paper);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+</svg>
+
+<style>
+.top{background:var(--red);color:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-block:14px}
+.brand{display:flex;align-items:baseline;gap:10px;font-weight:700;font-size:20px;margin-right:auto}
+.brand .hz{font-size:30px;line-height:1}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:500;min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current]{background:rgba(255,255,255,.2)}
+.tabs a:hover{background:rgba(255,255,255,.12)}
+.top .ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+[hidden]{display:none!important}
+@media(max-width:600px){.brand .long{display:none}.top .wrap{gap:8px 12px}.tabs{order:3;width:100%}}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand"><span class="hz">声</span><span>Шэн<span class="long"> — тренажёр китайской речи</span></span></div>
+  <nav class="tabs" aria-label="Разделы">
+    <a href="#train" data-v="train">Тренировка</a><a href="#phrases" data-v="phrases">Мои фразы</a><a href="#progress" data-v="progress">Прогресс</a>
+  </nav>
+</div></header>
+
+<style>
+main{padding-block:clamp(20px,3vw,36px) 48px}
+.view{display:none}.view.on{display:block}
+.seg{display:inline-flex;background:var(--paper);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:500}
+.trhead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:16px}
+.prompt{font-size:clamp(19px,2.6vw,24px);font-weight:500;margin:0 0 18px;text-wrap:balance}
+.grid{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:flex-end;margin:8px 0 18px}
+.cell{display:flex;flex-direction:column;align-items:center;width:clamp(56px,11vw,96px)}
+.cell b{font-weight:500;font-size:clamp(14px,1.8vw,17px);color:var(--mute);height:26px;white-space:nowrap}
+.sq{width:100%;aspect-ratio:1;border:2px solid var(--red);display:grid;place-items:center;font-family:var(--hz);font-size:clamp(36px,7.4vw,64px);line-height:1;background:
+linear-gradient(to right,transparent calc(50% - .5px),var(--grid) calc(50% - .5px) calc(50% + .5px),transparent 0),
+linear-gradient(to bottom,transparent calc(50% - .5px),var(--grid) calc(50% - .5px) calc(50% + .5px),transparent 0),
+linear-gradient(45deg,transparent calc(50% - .5px),var(--grid) calc(50% - .5px) calc(50% + .5px),transparent 0),
+linear-gradient(-45deg,transparent calc(50% - .5px),var(--grid) calc(50% - .5px) calc(50% + .5px),transparent 0),var(--bg);transition:background-color .3s}
+.cell i{font-style:normal;font-size:13px;height:20px;margin-top:4px;white-space:nowrap;color:var(--mute)}
+.cell.ok .sq{color:var(--ok);border-color:var(--ok)}
+.cell.tone .sq{color:var(--tone);border-color:var(--tone)}.cell.tone i{color:var(--tone)}
+.cell.bad .sq,.cell.miss .sq{color:var(--red);box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--red) 25%,transparent)}.cell.bad i,.cell.miss i{color:var(--red)}
+.cell.tone b,.cell.bad b,.cell.miss b{color:var(--ink);font-weight:700}
+.pn{font-family:var(--hz);font-size:32px;padding-bottom:28px;color:var(--mute)}
+.mic{width:76px;height:76px;border-radius:50%;background:var(--red);border-color:var(--red);color:#fff;padding:0}
+.mic svg.i{width:32px;height:32px}
+.mic.on{animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 50%,transparent)}100%{box-shadow:0 0 0 18px transparent}}
+.live{min-height:28px;margin:12px 0 0;font-family:var(--hz);font-size:20px}
+.res{margin-top:18px;border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:start}
+.score{font-size:clamp(40px,7vw,56px);font-weight:700;line-height:1}
+.legend span{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:14px}
+.legend span::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.grades button{flex-direction:column;gap:0;min-height:56px;line-height:1.2}.grades small{color:var(--mute);font-size:13px}
+.grades button.sug{border:2px solid var(--ink)}
+.ai{margin-top:12px;background:var(--bg);border-radius:12px;padding:14px 16px;white-space:pre-wrap;border-left:3px solid var(--red)}
+.type{display:flex;gap:8px;margin-top:16px}
+#vbox{margin-bottom:16px;border:1px solid var(--line);border-radius:12px;padding:0 16px}
+#vbox summary{min-height:48px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:500}
+#vbox .vg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding-bottom:16px;align-items:center}
+#vbox input[type=range]{padding:0;border:0;accent-color:var(--red)}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;min-height:22px;accent-color:var(--red)}
+.tip{background:color-mix(in srgb,var(--tone) 12%,var(--bg));border-radius:12px;padding:12px 16px;font-size:15px}.tip:empty{display:none}.tip b{display:block;margin-bottom:4px}
+.nosr{background:color-mix(in srgb,var(--red) 10%,var(--bg));border-radius:12px;padding:12px 16px;margin-top:12px;font-size:15px}
+
+@media(max-width:600px){.res{grid-template-columns:1fr}.grades{grid-template-columns:repeat(2,minmax(0,1fr))}.mic{width:64px;height:64px}}
+</style>
+<main class="wrap">
+
+<section class="view" id="v-train">
+  <div class="trhead">
+    <div class="seg" id="modes" role="group" aria-label="Режим">
+      <button data-m="repeat">Повтори за диктором</button><button data-m="recall">Скажи по-китайски</button><button data-m="listen">На слух</button>
+    </div>
+    <span class="mute small" id="due"></span>
+  </div>
+  <details id="vbox"><summary>Голос диктора: <span id="v-name" class="mute"></span></summary>
+    <div class="vg"><select id="v-sel" aria-label="Голос"></select><button id="v-test"><svg class="i"><use href="#i-play"/></svg>Проверить</button>
+    <label class="small" for="v-rate">Скорость <span id="v-rv"></span></label><span></span><input type="range" id="v-rate" min="0.6" max="1.2" step="0.05"><span></span>
+    <label class="small chk" style="grid-column:1/-1"><input type="checkbox" id="v-myrec"> Записывать мой голос, чтобы сравнивать с диктором</label>
+    <div class="tip" id="v-tip" style="grid-column:1/-1"></div>
+    <p class="mute small" style="grid-column:1/-1;margin:0">Голоса берутся из вашего браузера и системы, поэтому бесплатны и работают без интернета. Живой голос: во вкладке «Мои фразы» к любой фразе можно прикрепить запись носителя.</p></div>
+  </details>
+  <div class="panel" id="card"></div>
+  <p class="mute small" id="modehelp"></p>
+</section>
+
+<style>
+.ph-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:16px 0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.chips button{flex:none;min-height:36px;border-radius:999px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;gap:8px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;gap:6px 16px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.it .hz{font-size:22px;line-height:1.3}.it .py{color:var(--mute);font-size:14px}
+.meter{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ok)}
+.it .act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.it .act button{padding:0 12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:28px}
+.cols h3{margin:0 0 10px;font-size:18px}
+.cols form{display:grid;gap:8px}
+textarea{min-height:120px;resize:vertical}
+.gen{display:grid;gap:6px;margin-top:10px}.gen label{display:flex;gap:10px;align-items:center;padding:6px 0}.gen input{width:22px;min-height:22px}
+@media(max-width:600px){.it{grid-template-columns:minmax(0,1fr) auto}.it .meter{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="view" id="v-phrases">
+  <h2>Мои фразы</h2>
+  <p class="mute">Пиньинь с тонами подставляется автоматически. Импортируйте свои наборы из Quizlet и прикрепляйте к фразам записи носителей.</p>
+  <div class="ph-tools"><input id="q" type="search" placeholder="Поиск по иероглифам, пиньиню или переводу" aria-label="Поиск"><span class="mute small" id="cnt" style="align-self:center"></span></div>
+  <div class="chips" id="tags"></div>
+  <div class="list" id="plist"></div>
+  <div class="cols">
+    <div class="panel"><h3>Добавить фразу</h3>
+      <form id="addf"><input id="a-h" class="hz" placeholder="Иероглифы: 我想喝茶" required><input id="a-ru" placeholder="Перевод: Я хочу выпить чаю" required><input id="a-t" placeholder="Тема (необязательно)" list="taglist"><datalist id="taglist"></datalist><div class="mute small" id="a-py">&nbsp;</div><button class="pri" type="submit"><svg class="i"><use href="#i-plus"/></svg>Добавить</button></form>
+    </div>
+    <div class="panel"><h3>Импорт из Quizlet</h3>
+      <p class="mute small" style="margin:0 0 8px">Quizlet → Экспорт → скопируйте текст. Каждая строка: термин, табуляция (или « - », «;»), перевод.</p>
+      <form id="impf"><textarea id="imp" class="hz" placeholder="你好&#9;Привет&#10;谢谢 - Спасибо"></textarea><button type="submit">Импортировать</button></form>
+      <p class="mute small" style="margin:16px 0 8px">Записи носителя пачкой: назовите файлы как фразу иероглифами (<span class="hz">你好.mp3</span>) — они прикрепятся сами. До 2 МБ на файл.</p>
+      <label class="small" for="bulkau" style="display:block;margin-bottom:6px;font-weight:500">Аудиофайлы</label><input type="file" id="bulkau" multiple accept="audio/*,.mp3,.wav,.ogg,.m4a">
+      <input type="file" id="recfile" accept="audio/*,.mp3,.wav,.ogg,.m4a" hidden>
+    </div>
+    <div class="panel"><h3>Резервная копия</h3>
+      <p class="mute small" style="margin:0 0 10px">Фразы, прогресс и записи хранятся в этом браузере. Сохраните файл, чтобы не потерять их или перенести на другое устройство.</p>
+      <div style="display:grid;gap:8px"><button id="exp">Сохранить в файл</button><label class="small" for="impjson" style="font-weight:500">Загрузить из файла</label><input type="file" id="impjson" accept=".json,application/json"></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 28px}
+.kpi{background:var(--paper);border-radius:14px;padding:16px}.kpi b{display:block;font-size:clamp(30px,4vw,40px);line-height:1.1}
+.bars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;align-items:end;height:150px;border-bottom:1px solid var(--line)}
+.bars div{background:var(--red);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.bars div span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mute)}
+.blab{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;font-size:12px;color:var(--mute);text-align:center;margin-top:4px}
+@media(max-width:520px){.bars div span{display:none}.blab span:nth-child(odd){visibility:hidden}}
+</style>
+<section class="view" id="v-progress">
+  <h2 id="pr-title">Прогресс</h2>
+  <div class="kpis" id="kpis"></div>
+  <h3>Попытки за 14 дней</h3>
+  <div class="bars" id="bars"></div><div class="blab" id="blab"></div>
+  <h3 style="margin-top:28px">Самые трудные фразы</h3>
+  <div class="list" id="hard"></div>
+  <p class="mute small" id="usage" style="margin-top:28px"></p>
+</section>
+</main>
+
+<style>
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:none;gap:12px;align-items:center;max-width:calc(100vw - 32px);z-index:9}
+.toast.on{display:flex}.toast button{min-height:36px;background:transparent;color:inherit;border-color:currentColor}
+</style>
+<div class="toast" id="toast" role="status"><span></span></div>
+
+<script src="vendor/pinyin-pro.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
